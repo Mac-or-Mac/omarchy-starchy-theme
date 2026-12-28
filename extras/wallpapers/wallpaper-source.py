@@ -34,23 +34,12 @@ def star4(c,x,y,r):
 def disc(c,x,y,r,col,a=1): c.set_source_rgba(*col,a); c.arc(x,y,r,0,TAU); c.fill()
 def ring(c,x,y,r,col,w,a=1): c.set_source_rgba(*col,a); c.set_line_width(w); c.arc(x,y,r,0,TAU); c.stroke()
 
-def emblem(c,x,y,r):
-    """Constellation patch, drawn on a 60-unit radius."""
-    c.save(); c.translate(x,y); c.scale(r/60,r/60)
-    disc(c,0,0,64,BG); c.save(); c.arc(0,0,60,0,TAU); c.clip()
-    c.set_source_rgb(*hx('#4a6796')); c.paint()
-    for d in(-1,1): disc(c,d*68,-26,46,BLUE); disc(c,d*76,-24,42,hx('#1f3358'))
-    disc(c,0,82,58,GOLD); disc(c,5,86,57,ORANGE); disc(c,-9,90,55,RED); c.restore()
-    c.set_source_rgb(*WHITE)
-    for a,b,q in((0,-32,9.5),(0,-3,7.5),(-32.5,13,5.5),(32.5,13,5.5),(-18.5,-11,4),(18.5,-11,4),(-12,13,4),(12,13,4)): star4(c,a,b,q)
-    ring(c,0,0,60,WHITE,1.8); c.restore()
 
-
-SEEDS={'stripes':(4,5,(1330,215,82)),'switchback':(11,6,(1330,790,82)),'loop':(23,7,(940,530,92)),
-       'starbound':(31,12,(1330,800,82)),'starmap':(42,13,(1340,850,82)),'armillary':(57,14,(1390,870,70)),'ascent':(68,15,(780,800,92)),
-       'crossing':(71,21,(1230,520,92)),'slingshot':(72,22,(560,520,92)),'cascade':(73,23,(1330,210,82)),'orbitals':(74,24,(1390,870,70)),
-       'gravitywell':(75,25,(860,500,50)),'signal':(76,26,(1340,190,82)),'beacon':(77,27,(170,170,82)),'helix':(78,28,(1340,880,82)),
-       'infinity':(79,29,(380,520,80)),'meteors':(80,30,(1340,860,82)),'ridgeline':(81,31,(780,215,95))}
+SEEDS={'stripes':(4,5),'switchback':(11,6),'loop':(23,7),
+       'starbound':(31,12),'starmap':(42,13),'armillary':(57,14),'ascent':(68,15),
+       'crossing':(71,21),'slingshot':(72,22),'cascade':(73,23),'orbitals':(74,24),
+       'gravitywell':(75,25),'signal':(76,26),'beacon':(77,27),'helix':(78,28),
+       'infinity':(79,29),'meteors':(80,30),'ridgeline':(81,31)}
 SPARK={'stripes':((168,640,9),(392,120,7),(1130,250,8),(1420,620,10),(1010,90,5),(480,470,5)),
        'switchback':((210,190,10),(420,430,6),(150,560,5),(820,90,6),(1190,560,8),(960,930,7),(1450,470,5)),
        'loop':((170,170,9),(380,480,7),(90,520,5),(1440,330,10),(1300,120,6),(1420,590,5),(560,960,6)),
@@ -58,7 +47,7 @@ SPARK={'stripes':((168,640,9),(392,120,7),(1130,250,8),(1420,620,10),(1010,90,5)
        'armillary':((190,190,9),(300,820,6),(1370,200,10),(1290,560,5),(110,560,5)),'ascent':((210,240,9),(420,110,6),(1330,200,8),(1450,560,6),(120,600,5))}
 _SP=((190,230,9),(430,120,6),(1010,150,7),(1450,420,8),(1120,900,6),(300,900,7))
 def space(name,sw,sh):
-    cs,ss,em=SEEDS[name]; s=cairo.ImageSurface(cairo.FORMAT_RGB24,sw,sh); c=cairo.Context(s); c.scale(sw/W,sh/H)
+    cs,ss=SEEDS[name]; s=cairo.ImageSurface(cairo.FORMAT_RGB24,sw,sh); c=cairo.Context(s); c.scale(sw/W,sh/H)
     c.set_source_rgb(*BG); c.paint()
     a=contours(sw,sh,cs); m=cairo.ImageSurface.create_for_data(a,cairo.FORMAT_ARGB32,sw,sh)
     c.save(); c.identity_matrix(); c.set_source_surface(m,0,0); c.paint(); c.restore()
@@ -68,7 +57,7 @@ def space(name,sw,sh):
         disc(c,x,y,rad,mix(WHITE,GOLD if r.random()<.12 else SKY,r.uniform(0,.5)),r.uniform(.3,.95))
     c.set_source_rgb(*WHITE)
     for x,y,q in SPARK.get(name,_SP): star4(c,x,y,q)
-    emblem(c,*em); return s
+    return s
 smooth=lambda x:(lambda v:v*v*v*(v*(v*6-15)+10))(min(1,max(0,x)))
 
 # ---- stripes: rise from below with glowing tips, base whips open, settle ----
@@ -154,7 +143,7 @@ def switchback(c,t):
     wig=1-smooth((t-1.4)/1.3)
     for i,col in enumerate(STR): comet(c,*SB,(i-2)*50,40,rush(t,.1+.07*abs(i-2),1.6),t,i,wig,0 if t<3 else 1,col,G=growth(t,1.65,i))
 
-# ---- loop: the lines chase each other round the patch ----
+# ---- loop: the lines chase each other round a loop ----
 LP=path(-60,810,0,[('l',1000),('a',280,-math.pi),('a',280,-math.pi),('l',720)])
 _L=[1000,math.pi*280,math.pi*280,720]; MID=(_L[0]+_L[1])/sum(_L)
 def loop(c,t):
