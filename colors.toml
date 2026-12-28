@@ -1,0 +1,34 @@
+mode = "dark"
+
+accent = "#d7a64b"
+selection = "#304c7a"
+muted = "#7c7f88"
+
+background = "#070708"
+dark_background = "#040405"
+darker_background = "#020203"
+lighter_background = "#17171a"
+
+foreground = "#e6e7ea"
+dark_foreground = "#7c7f88"
+light_foreground = "#c4c6cc"
+bright_foreground = "#f4f5f7"
+
+# The active window's border runs through the stripes
+hyprland_active_border = "rgba(6a92cfee) rgba(d7a64bee) rgba(e06236ee) rgba(c82337ee) 45deg"
+
+red = "#dc3d50"
+yellow = "#d7a64b"
+orange = "#e06236"
+green = "#8fb08a"
+cyan = "#8fc1d4"
+blue = "#6a92cf"
+magenta = "#b08ac0"
+brown = "#8a5a3c"
+
+bright_red = "#f0687a"
+bright_yellow = "#ecc274"
+bright_green = "#abcaa5"
+bright_cyan = "#b2d8e6"
+bright_blue = "#94b5e6"
+bright_magenta = "#cba9d8"
