@@ -75,3 +75,7 @@ The bar uses the Station plugin by Yakumy. The apps are Folio, mpv, Omacalc and 
 Made with help from Claude.
 
 Starchy is an unofficial fan project inspired by *Starfield*. It is not affiliated with, endorsed by or sponsored by Bethesda Softworks, Bethesda Game Studios, ZeniMax Media or Microsoft, or by Omarchy. *Starfield* and its related names, logos and emblems belong to their respective owners. The emblem in the wallpapers and terminal art is a fan-made redrawing, and no game files are included.
+
+## License
+
+The code, configs and original artwork are under the [MIT license](LICENSE). That doesn't cover the Constellation-style emblem, wherever it appears (the wallpapers, intros, terminal art, screenshots and video), or the *Starfield* name. Those are based on Bethesda's work, so no rights to them are granted here.
